@@ -141,3 +141,38 @@
 }
 
 /* Tenant brand overrides are generated from lib/tenant.tsx (tenantStyles) and inlined in app/layout.tsx. */
+
+
+/* Portal: endless institution logo cloud (used as `animate-marquee`) */
+@theme {
+  --animate-marquee: marquee 45s linear infinite;
+  @keyframes marquee {
+    to { transform: translateX(-100%); }
+  }
+}
+
+/* GDOP platform brand (portal + SSO sign-in): blue, independent of the selected organization.
+   Declared as a utility so Tailwind always emits it wherever `brand-gdop` is used. */
+@utility brand-gdop {
+  --primary: #0b4f9c;
+  --primary-foreground: #ffffff;
+  --ring: #0b4f9c;
+
+  &:is(.dark *) {
+    --background: #0a111e;
+    --foreground: #e7edf6;
+    --card: #0f1a2c;
+    --card-foreground: #e7edf6;
+    --popover: #13203a;
+    --popover-foreground: #e7edf6;
+    --primary: #6aa8f0;
+    --primary-foreground: #061833;
+    --secondary: #16233b;
+    --secondary-foreground: #d5e0f0;
+    --muted: #14213a;
+    --muted-foreground: #8d9bb3;
+    --accent: #182742;
+    --accent-foreground: #d5e0f0;
+    --ring: #6aa8f0;
+  }
+}
