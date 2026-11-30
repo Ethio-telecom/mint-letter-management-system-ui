@@ -489,7 +489,7 @@ export function PortalView() {
               </h2>
               <span aria-hidden className="h-px flex-1 bg-gradient-to-l from-transparent to-border" />
             </div>
-            <div className="mx-auto mt-5 grid max-w-6xl gap-1.5 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+            <div className="mx-auto mt-5 grid max-w-[90rem] gap-1.5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
               {orgRows.map((orgs, i) => <OrgRow key={i} orgs={orgs} reverse={i === 1} />)}
             </div>
           </section>
