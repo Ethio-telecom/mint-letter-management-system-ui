@@ -76,6 +76,9 @@ const nav: { href: string; label: TranslationKey }[] = [
 
 const SUPPORT_EMAIL = "support@gdop.gov.et";
 
+/** External entry point for "Sign in" and "Get started". */
+const BDMS_URL = "https://bdms.gdop.gov.et/";
+
 /** The letter system: straight in with a session, via SSO sign-in without one. */
 function lettersHref(signedIn: boolean) {
   return signedIn ? "/dashboard" : `/sign-in?next=${encodeURIComponent("/login")}`;
@@ -292,16 +295,17 @@ function FeatureCard({ feature, href }: { feature: Feature; href: string }) {
 function OrgRow({ orgs, reverse }: { orgs: Org[]; reverse?: boolean }) {
   const { t } = useI18n();
   return (
-    <div className="group/row flex overflow-hidden py-1.5">
+    <div className="group/row flex overflow-hidden py-1">
       {[0, 1].map((copy) => (
         <ul key={copy} aria-hidden={copy === 1 || undefined}
-          className={cn("flex shrink-0 animate-marquee gap-4 pr-4 motion-reduce:animate-none group-hover/row:[animation-play-state:paused]", reverse && "[animation-direction:reverse]")}>
+          className={cn("flex shrink-0 animate-marquee gap-2.5 pr-2.5 motion-reduce:animate-none group-hover/row:[animation-play-state:paused]", reverse && "[animation-direction:reverse]")}>
           {[...orgs, ...orgs].map((org, i) => (
-            <li key={`${org.name}-${i}`} className="flex shrink-0 items-center gap-3 rounded-2xl border bg-card py-2.5 pr-6 pl-2.5 shadow-[0_6px_20px_-14px_rgb(10_38_71/0.3)]">
-              <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-full text-white", org.color)}>
-                <org.icon className="size-5" />
+            <li key={`${org.name}-${i}`}
+              className="flex shrink-0 items-center gap-2 rounded-full border bg-card/90 py-1 pr-3.5 pl-1 shadow-[0_2px_8px_-4px_rgb(10_38_71/0.18)] backdrop-blur transition-colors hover:border-primary/30 hover:bg-card">
+              <span className={cn("flex size-7 shrink-0 items-center justify-center rounded-full text-white ring-2 ring-background", org.color)}>
+                <org.icon className="size-3.5" />
               </span>
-              <span className="text-sm font-medium whitespace-nowrap">{t(org.name)}</span>
+              <span className="text-[13px] font-medium whitespace-nowrap text-foreground/85">{t(org.name)}</span>
             </li>
           ))}
         </ul>
@@ -342,6 +346,7 @@ export function PortalView() {
   const { t } = useI18n();
   const { user, signOut } = useSso();
   const href = lettersHref(Boolean(user));
+  const startHref = user ? href : BDMS_URL;
   const [lead, ...rest] = features;
   const active = useActiveSection(nav.map((n) => n.href.slice(1)));
   const [before, after = ""] = t("Move government work {highlight}").split("{highlight}");
@@ -395,7 +400,7 @@ export function PortalView() {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <Button render={<Link href="/sign-in" />} nativeButton={false} className="h-10 rounded-full px-5">
+              <Button render={<a href={BDMS_URL} />} nativeButton={false} className="h-10 rounded-full px-5">
                 <LogIn /> {t("Sign in")}
               </Button>
             )}
@@ -457,7 +462,7 @@ export function PortalView() {
               </ul>
 
               <div className="mt-9 flex flex-wrap gap-3">
-                <Button size="lg" render={<Link href={href} />} nativeButton={false} className="h-13 rounded-full px-8 text-base shadow-[0_12px_28px_-12px_var(--primary)]">
+                <Button size="lg" render={<a href={startHref} />} nativeButton={false} className="h-13 rounded-full px-8 text-base shadow-[0_12px_28px_-12px_var(--primary)]">
                   {user ? t("Go to dashboard") : t("Get started")} <ArrowRight />
                 </Button>
                 <Button size="lg" variant="outline" render={<a href="#features" />} nativeButton={false} className="h-13 rounded-full bg-card px-8 text-base">
@@ -476,13 +481,15 @@ export function PortalView() {
           </section>
 
           {/* Organizations */}
-          <section aria-labelledby="orgs-heading" className="pb-16">
-            <div className="mx-auto flex max-w-3xl items-center gap-4 px-4">
+          <section aria-labelledby="orgs-heading" className="pb-14">
+            <div className="mx-auto flex max-w-2xl items-center gap-4 px-4">
               <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-transparent to-border" />
-              <h2 id="orgs-heading" className="text-center font-medium text-muted-foreground">{t("Organizations using the system")}</h2>
+              <h2 id="orgs-heading" className="text-center text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                {t("Organizations using the system")}
+              </h2>
               <span aria-hidden className="h-px flex-1 bg-gradient-to-l from-transparent to-border" />
             </div>
-            <div className="mt-6 grid gap-2 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+            <div className="mx-auto mt-5 grid max-w-6xl gap-1.5 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
               {orgRows.map((orgs, i) => <OrgRow key={i} orgs={orgs} reverse={i === 1} />)}
             </div>
           </section>
@@ -515,7 +522,7 @@ export function PortalView() {
               ))}
             </ol>
             <div className="mt-12 text-center">
-              <Button size="lg" render={<Link href={href} />} nativeButton={false} className="h-12 rounded-full px-7 text-base">
+              <Button size="lg" render={<a href={startHref} />} nativeButton={false} className="h-12 rounded-full px-7 text-base">
                 {user ? t("Go to dashboard") : t("Get started")} <ArrowRight />
               </Button>
             </div>
