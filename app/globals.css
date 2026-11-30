@@ -149,6 +149,10 @@
   @keyframes marquee {
     to { transform: translateX(-100%); }
   }
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes float {
+    50% { transform: translateY(-8px); }
+  }
 }
 
 /* GDOP platform brand (portal + SSO sign-in): blue, independent of the selected organization.
