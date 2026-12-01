@@ -2,18 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Check, Hash, History, KeyRound, LogIn, LogOut, Mail, Moon, Sun, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, Check, ChevronRight, History, LogIn, LogOut, Moon, Sun, type LucideIcon } from "lucide-react";
 import { useTheme } from "next-themes";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { BDMS_URL, SUPPORT_EMAIL, features, lettersHref, steps, trail } from "@/components/portal-view";
-import { getTenantData } from "@/lib/data";
+import { getTenantData, type LetterType } from "@/lib/data";
 import { useI18n, type Locale, type TranslationKey } from "@/lib/i18n";
 import { useSso } from "@/lib/sso";
 import { cn } from "@/lib/utils";
 
-/* Design 5 · Civic — government-portal layout: two-row header, deep-teal hero with a letter register, facts strip,
+/* Design 5 · Civic — government-portal layout: two-row header, deep-teal hero with a letter register,
    chart cards, icon tiles and a services row. App brand teal/orange with serif headings. */
 
 const wrap = "mx-auto w-full max-w-[1200px] px-5 sm:px-8";
@@ -177,14 +177,14 @@ function Hero({ startHref }: { startHref: string }) {
   const { t } = useI18n();
   const { user } = useSso();
   const [before, after = ""] = t("Every official letter, {highlight} from draft to dispatch.").split("{highlight}");
-  const assurances: TranslationKey[] = ["Two-step verification", "Role-based access control", "Full audit trail"];
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden border-b border-g-line bg-[linear-gradient(180deg,#eef5f7,#f8faf9)] text-g-text dark:border-transparent dark:bg-none dark:bg-g-navy dark:text-white">
       <div aria-hidden className="absolute -top-40 right-[-10%] size-[46rem] rounded-full bg-[radial-gradient(circle,rgba(24,89,105,0.14),transparent_65%)] dark:bg-[radial-gradient(circle,rgba(31,111,130,0.55),transparent_65%)]" />
       <div aria-hidden className="absolute -bottom-48 left-[-8%] size-[30rem] rounded-full bg-[radial-gradient(circle,rgba(232,158,74,0.14),transparent_65%)] dark:bg-[radial-gradient(circle,rgba(232,158,74,0.16),transparent_65%)]" />
-      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(rgba(24,89,105,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(24,89,105,0.07)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:44px_44px] [mask-image:radial-gradient(ellipse_70%_80%_at_70%_40%,#000,transparent)]" />
+      {/* Letter motif: faint envelope outlines. */}
+      <div aria-hidden className="civic-envelopes absolute inset-0 [mask-image:radial-gradient(ellipse_60%_85%_at_80%_40%,#000,transparent)]" />
 
-      <div className={cn(wrap, "relative grid items-center gap-14 pt-16 pb-28 sm:pt-20 lg:grid-cols-[1.05fr_1fr] lg:pb-32")}>
+      <div className={cn(wrap, "relative grid items-center gap-14 pt-16 pb-20 sm:pt-20 lg:grid-cols-[1.05fr_1fr] lg:pb-24")}>
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-g-line bg-g-card px-3.5 py-1 text-[13px] font-medium text-g-text shadow-sm dark:border-white/15 dark:bg-white/5 dark:text-white/85 dark:shadow-none">
             <span className="size-2 rounded-full bg-g-accent" /> {t("Letter Management System")}
@@ -205,21 +205,13 @@ function Hero({ startHref }: { startHref: string }) {
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a href={startHref}
-              className="inline-flex items-center gap-2 rounded-md bg-g-accent px-7 py-3 text-[16px] font-semibold text-[#2a1600] shadow-[0_12px_30px_-12px_rgba(232,158,74,0.8)] transition hover:-translate-y-px hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-g-green dark:focus-visible:outline-white">
+              className="inline-flex items-center gap-2 rounded-md bg-[#185969] px-7 py-3 text-[16px] font-semibold text-white shadow-[0_12px_30px_-12px_rgba(24,89,105,0.8)] transition hover:-translate-y-px hover:bg-[#1f6f82] dark:bg-[#1f6f82] dark:hover:bg-[#2a7f96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-g-green dark:focus-visible:outline-white">
               {user ? t("Go to dashboard") : t("Get started")} <ArrowRight className="size-4" />
             </a>
             <a href="#features" className="inline-flex items-center rounded-md border border-g-green/30 bg-g-card px-7 py-3 text-[16px] font-semibold text-g-green transition hover:bg-g-mint dark:border-white/25 dark:bg-transparent dark:text-white dark:hover:bg-white/10">
               {t("Explore features")}
             </a>
           </div>
-          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-g-line pt-6 text-[14px] text-g-text dark:border-white/10 dark:text-white/80">
-            {assurances.map((a) => (
-              <li key={a} className="flex items-center gap-2">
-                <span className="grid size-5 place-items-center rounded-full bg-g-mint text-g-green dark:bg-white/10 dark:text-[#6cc6d5]"><Check className="size-3" strokeWidth={3} /></span>
-                {t(a)}
-              </li>
-            ))}
-          </ul>
         </div>
         <RegisterCard />
       </div>
@@ -227,27 +219,12 @@ function Hero({ startHref }: { startHref: string }) {
   );
 }
 
-/** Three quick facts on a card that overlaps the bottom of the hero. */
-function Facts() {
-  const { t } = useI18n();
-  const facts: { icon: LucideIcon; value: string; label: TranslationKey }[] = [
-    { icon: Mail, value: "4", label: "Letter types" },
-    { icon: KeyRound, value: "2FA", label: "On every account" },
-    { icon: Hash, value: "1", label: "Reference per letter" },
-  ];
+/** Shared section heading: a short serif title with one line of subtext below it. */
+function SectionTitle({ id, title, text }: { id: string; title: string; text: string }) {
   return (
-    <div className={cn(wrap, "relative z-10 -mt-14")}>
-      <ul className="grid overflow-hidden rounded-xl border border-g-line bg-g-card shadow-[0_24px_50px_-28px_rgba(15,42,51,0.45)] sm:grid-cols-3">
-        {facts.map((f, i) => (
-          <li key={f.label} className={cn("flex items-center gap-4 px-6 py-5", i > 0 && "border-g-line max-sm:border-t sm:border-l")}>
-            <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-g-mint text-g-green"><f.icon className="size-5" /></span>
-            <span>
-              <span className={cn(serif, "block text-[28px] leading-none font-semibold")}>{f.value}</span>
-              <span className="mt-1 block text-[14px] text-g-muted">{t(f.label)}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
+    <div>
+      <h2 id={id} className={cn(serif, "text-[clamp(28px,3vw,40px)] leading-tight font-semibold")}>{title}</h2>
+      <p className="mt-2 max-w-2xl text-[16px] text-g-muted">{text}</p>
     </div>
   );
 }
@@ -289,20 +266,32 @@ function ChartArt({ kind }: { kind: number }) {
   );
 }
 
+/** Letter types shown on the activity cards, in the same order as the first four features. Counts come from the mock register. */
+const activityTypes: LetterType[] = ["Outgoing", "Incoming", "Internal", "Memo"];
+/** What each card's count means, in the same order. */
+const activityCaptions: TranslationKey[] = ["Letters sent", "Letters received", "Letters exchanged", "Memos shared"];
+const activityLetters = getTenantData("mint").letters;
+
 function Activity() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const cards = features.slice(0, 4);
+  const fmt = new Intl.NumberFormat(locale === "am" ? "am-ET" : "en-US");
   return (
-    <section id="activity" aria-labelledby="activity-title" className="scroll-mt-[136px] py-14">
+    <section id="activity" aria-labelledby="activity-title" className="scroll-mt-[129px] py-14">
       <div className={wrap}>
-        <h2 id="activity-title" className={cn(serif, "text-[clamp(28px,3vw,40px)] font-semibold")}>{t("Letter activity")}</h2>
-        <p className="text-g-muted">{t("Illustrative data")}</p>
-        <ul className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <SectionTitle id="activity-title" title={t("Letter activity")} text={t("Letter volume by type at a glance.")} />
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map((f, i) => (
-            <li key={f.name} className="rounded-lg border border-g-line bg-g-card p-5">
-              <p className={cn(serif, "text-[19px] font-semibold")}>{t(f.name)}</p>
-              <p className="text-[13px] text-g-muted italic">{t("Illustrative data")}</p>
-              <div className="mt-3"><ChartArt kind={i} /></div>
+            <li key={f.name} className="group flex flex-col rounded-xl border border-g-line bg-g-card p-5 transition hover:-translate-y-0.5 hover:border-g-green/40 hover:shadow-[0_18px_40px_-24px_rgba(15,42,51,0.35)]">
+              <div className="flex items-center gap-3">
+                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-g-mint text-g-green"><f.icon className="size-5" strokeWidth={1.7} /></span>
+                <p className={cn(serif, "text-[18px] leading-tight font-semibold")}>{t(f.name)}</p>
+              </div>
+              <p className="mt-5">
+                <span className={cn(serif, "block text-[34px] leading-none font-semibold")}>{fmt.format(activityLetters.filter((l) => l.type === activityTypes[i]).length)}</span>
+                <span className="mt-1.5 block text-[14px] text-g-muted">{t(activityCaptions[i])}</span>
+              </p>
+              <div className="mt-4 rounded-lg bg-g-mint/50 px-3 pt-3 pb-2"><ChartArt kind={i} /></div>
             </li>
           ))}
         </ul>
@@ -315,17 +304,36 @@ function Activity() {
 
 function Tiles({ href }: { href: string }) {
   const { t } = useI18n();
-  const tiles = [...features.map((f) => ({ name: f.name, icon: f.icon })), { name: "Full audit trail" as TranslationKey, icon: History }];
+  const tiles: { name: TranslationKey; text: TranslationKey; tags: TranslationKey[]; icon: LucideIcon }[] = [
+    ...features,
+    { name: "Full audit trail", text: "Every view, approval and signature is recorded.", tags: ["Track", "Verify"], icon: History },
+  ];
   return (
-    <section id="features" aria-labelledby="features-title" className="scroll-mt-[136px] pb-14">
+    <section id="features" aria-labelledby="features-title" className="scroll-mt-[129px] pb-16">
       <div className={cn(wrap, "border-t border-g-line pt-12")}>
-        <h2 id="features-title" className={cn(serif, "text-[clamp(28px,3vw,40px)] font-semibold")}>{t("Every letter, handled end to end")}</h2>
-        <ul className="mt-7 grid grid-cols-2 gap-4 md:grid-cols-3">
+        <SectionTitle id="features-title" title={t("Features")} text={t("Register, send, route and verify official correspondence in one place.")} />
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {tiles.map((tile) => (
             <li key={tile.name}>
-              <Link href={href} className="flex h-full flex-col items-center justify-center gap-4 rounded-lg border border-g-line bg-g-card px-4 py-8 text-center shadow-[0_2px_0_var(--g-line)] transition hover:-translate-y-0.5 hover:border-g-green/40">
-                <tile.icon className="size-12 text-g-green" strokeWidth={1.4} />
-                <span className={cn(serif, "text-[20px] leading-tight font-semibold")}>{t(tile.name)}</span>
+              <Link href={href}
+                className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-g-line bg-g-card p-6 transition hover:-translate-y-0.5 hover:border-g-green/40 hover:shadow-[0_18px_40px_-24px_rgba(15,42,51,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-g-green">
+                <span aria-hidden className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-g-green transition-transform duration-300 group-hover:scale-x-100" />
+                <span className="flex items-start justify-between">
+                  <span className="grid size-12 place-items-center rounded-lg bg-g-mint text-g-green transition-colors group-hover:bg-g-green group-hover:text-white dark:group-hover:text-[#06222a]">
+                    <tile.icon className="size-6" strokeWidth={1.6} />
+                  </span>
+                  <ArrowUpRight className="size-5 text-g-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-g-green" />
+                </span>
+                <span className={cn(serif, "mt-5 text-[21px] leading-tight font-semibold")}>{t(tile.name)}</span>
+                <span className="mt-2 flex-1 text-[15px] leading-relaxed text-g-muted">{t(tile.text)}</span>
+                <span className="mt-5 flex flex-wrap items-center gap-1.5 border-t border-g-line pt-4">
+                  {tile.tags.map((tag, i) => (
+                    <span key={tag} className="flex items-center gap-1.5">
+                      {i > 0 && <ChevronRight aria-hidden className="size-3 text-g-muted/60" />}
+                      <span className="rounded-full bg-g-mint px-2.5 py-0.5 text-[12px] font-medium text-g-green">{t(tag)}</span>
+                    </span>
+                  ))}
+                </span>
               </Link>
             </li>
           ))}
@@ -340,10 +348,10 @@ function Tiles({ href }: { href: string }) {
 function Workflow({ startHref }: { startHref: string }) {
   const { t } = useI18n();
   return (
-    <section id="workflow" aria-labelledby="workflow-title" className="scroll-mt-[136px] pb-12">
+    <section id="workflow" aria-labelledby="workflow-title" className="scroll-mt-[129px] pb-12">
       <div className={cn(wrap, "border-t border-g-line pt-12")}>
-        <h2 id="workflow-title" className={cn(serif, "text-[clamp(28px,3vw,40px)] font-semibold")}>{t("How it works")}</h2>
-        <ol className="mt-6 grid md:grid-cols-3">
+        <SectionTitle id="workflow-title" title={t("How it works")} text={t("From first sign-in to final response, nothing gets lost.")} />
+        <ol className="mt-8 grid md:grid-cols-3">
           {steps.map((s, i) => (
             <li key={s.title} className={cn("py-3 md:px-6", i > 0 && "max-md:border-t md:border-l", "border-g-line", i === 0 && "md:pl-0")}>
               <a href={startHref} className="group flex items-center gap-4">
@@ -391,7 +399,6 @@ export function DesignCivic() {
       <Header />
       <main className="flex-1">
         <Hero startHref={user ? href : BDMS_URL} />
-        <Facts />
         <Activity />
         <Tiles href={href} />
         <Workflow startHref={user ? href : BDMS_URL} />
