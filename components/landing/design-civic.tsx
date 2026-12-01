@@ -1,19 +1,19 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BadgeCheck, Check, ChevronRight, History, LogIn, LogOut, Moon, Sun, type LucideIcon } from "lucide-react";
 import { useTheme } from "next-themes";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { BDMS_URL, SUPPORT_EMAIL, features, lettersHref, steps, trail } from "@/components/portal-view";
-import { getTenantData, type LetterType } from "@/lib/data";
+import { SIGN_IN_URL, SUPPORT_EMAIL, features, lettersHref, steps, trail } from "@/components/portal-view";
+import { type LetterType } from "@/lib/data";
+import { BrandMark, sampleLetters } from "@/components/landing/brand";
 import { useI18n, type Locale, type TranslationKey } from "@/lib/i18n";
 import { useSso } from "@/lib/sso";
 import { cn } from "@/lib/utils";
 
-/* Design 5 · Civic — government-portal layout: two-row header, deep-teal hero with a letter register,
+/* Option 1 · Civic — government-portal layout: two-row header, deep-teal hero with a letter register,
    chart cards, icon tiles and a services row. App brand teal/orange with serif headings. */
 
 const wrap = "mx-auto w-full max-w-[1200px] px-5 sm:px-8";
@@ -36,14 +36,8 @@ function Header() {
     <header className="sticky top-0 z-50 border-b border-g-line bg-g-card/95 backdrop-blur">
       <div className={cn(wrap, "flex h-[76px] items-center gap-4")}>
         <Link href="/" className="flex min-w-0 items-center gap-3.5">
-          <Image src="/logo.png" alt="" width={44} height={44} className="size-11 shrink-0 object-contain" priority />
-          <span aria-hidden className="h-9 w-px bg-g-line max-sm:hidden" />
-          <span className="flex min-w-0 flex-col gap-0.5">
-            <b className="text-[15px] leading-5 font-semibold whitespace-nowrap text-g-text max-sm:text-[13px]">{t("Letter Management System")}</b>
-            <small className="truncate text-[11px] leading-4 tracking-[0.06em] text-g-muted uppercase max-sm:hidden">
-              {t("Ministry of Innovation and Technology")}
-            </small>
-          </span>
+          <BrandMark className="bg-g-green text-white dark:text-[#06222a] max-sm:size-9" />
+          <b className="text-[17px] leading-5 font-semibold whitespace-nowrap text-g-text max-sm:text-[14px]">{t("Letter Management System")}</b>
         </Link>
         <div className="ml-auto flex items-center gap-3">
           <div role="group" aria-label={t("Change language")} className="flex items-center text-[14px] max-sm:hidden">
@@ -83,7 +77,7 @@ function Header() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <a href={BDMS_URL}
+            <a href={SIGN_IN_URL}
               className="inline-flex items-center gap-2 rounded-md bg-g-green px-5 py-2 text-[15px] font-semibold text-white transition hover:bg-g-green-hi focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-g-green dark:text-[#06222a]">
               <LogIn className="size-4" /> {t("Sign in")}
             </a>
@@ -107,7 +101,7 @@ function Header() {
 
 /* ───────────── Hero ───────────── */
 
-const heroLetters = getTenantData("mint").letters.slice(0, 4);
+const heroLetters = sampleLetters.slice(0, 4);
 const statusChip = "rounded px-2 py-0.5 text-[11px] font-semibold tracking-wide uppercase";
 
 /** Letter register card: the selected letter with its route, then the next letters in the queue. */
@@ -166,7 +160,7 @@ function RegisterCard() {
       </div>
 
       <div className="absolute -top-12 left-4 flex items-center gap-2 rounded-full border border-g-line bg-white py-1.5 pr-4 pl-1.5 text-[13px] font-semibold text-[#0f2a33] shadow-lg max-sm:hidden dark:border-transparent dark:shadow-xl">
-        <span className="grid size-7 place-items-center rounded-full bg-[#e3eff2] text-[#185969]"><BadgeCheck className="size-4" /></span>
+        <span className="grid size-7 place-items-center rounded-full bg-g-mint text-g-green"><BadgeCheck className="size-4" /></span>
         {t("Reference verified")}
       </div>
     </div>
@@ -178,8 +172,8 @@ function Hero({ startHref }: { startHref: string }) {
   const { user } = useSso();
   const [before, after = ""] = t("Every official letter, {highlight} from draft to dispatch.").split("{highlight}");
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden border-b border-g-line bg-[linear-gradient(180deg,#eef5f7,#f8faf9)] text-g-text dark:border-transparent dark:bg-none dark:bg-g-navy dark:text-white">
-      <div aria-hidden className="absolute -top-40 right-[-10%] size-[46rem] rounded-full bg-[radial-gradient(circle,rgba(24,89,105,0.14),transparent_65%)] dark:bg-[radial-gradient(circle,rgba(31,111,130,0.55),transparent_65%)]" />
+    <section aria-labelledby="hero-title" className="relative overflow-hidden border-b border-g-line bg-[linear-gradient(180deg,#ecf6f2,#f8faf9)] text-g-text dark:border-transparent dark:bg-none dark:bg-g-navy dark:text-white">
+      <div aria-hidden className="absolute -top-40 right-[-10%] size-[46rem] rounded-full bg-[radial-gradient(circle,rgba(11,130,104,0.14),transparent_65%)] dark:bg-[radial-gradient(circle,rgba(18,146,122,0.4),transparent_65%)]" />
       <div aria-hidden className="absolute -bottom-48 left-[-8%] size-[30rem] rounded-full bg-[radial-gradient(circle,rgba(232,158,74,0.14),transparent_65%)] dark:bg-[radial-gradient(circle,rgba(232,158,74,0.16),transparent_65%)]" />
       {/* Letter motif: faint envelope outlines. */}
       <div aria-hidden className="civic-envelopes absolute inset-0 [mask-image:radial-gradient(ellipse_60%_85%_at_80%_40%,#000,transparent)]" />
@@ -205,7 +199,7 @@ function Hero({ startHref }: { startHref: string }) {
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a href={startHref}
-              className="inline-flex items-center gap-2 rounded-md bg-[#185969] px-7 py-3 text-[16px] font-semibold text-white shadow-[0_12px_30px_-12px_rgba(24,89,105,0.8)] transition hover:-translate-y-px hover:bg-[#1f6f82] dark:bg-[#1f6f82] dark:hover:bg-[#2a7f96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-g-green dark:focus-visible:outline-white">
+              className="inline-flex items-center gap-2 rounded-md bg-[#0b8268] px-7 py-3 text-[16px] font-semibold text-white shadow-[0_12px_30px_-12px_rgba(11,130,104,0.8)] transition hover:-translate-y-px hover:bg-[#12927a] dark:bg-[#12927a] dark:hover:bg-[#16a085] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-g-green dark:focus-visible:outline-white">
               {user ? t("Go to dashboard") : t("Get started")} <ArrowRight className="size-4" />
             </a>
             <a href="#features" className="inline-flex items-center rounded-md border border-g-green/30 bg-g-card px-7 py-3 text-[16px] font-semibold text-g-green transition hover:bg-g-mint dark:border-white/25 dark:bg-transparent dark:text-white dark:hover:bg-white/10">
@@ -270,7 +264,7 @@ function ChartArt({ kind }: { kind: number }) {
 const activityTypes: LetterType[] = ["Outgoing", "Incoming", "Internal", "Memo"];
 /** What each card's count means, in the same order. */
 const activityCaptions: TranslationKey[] = ["Letters sent", "Letters received", "Letters exchanged", "Memos shared"];
-const activityLetters = getTenantData("mint").letters;
+const activityLetters = sampleLetters;
 
 function Activity() {
   const { t, locale } = useI18n();
@@ -377,8 +371,8 @@ function Footer() {
   return (
     <footer className="bg-g-navy text-white">
       <div className={cn(wrap, "flex flex-wrap items-center justify-between gap-5 py-6")}>
-        <span className={cn(serif, "text-[28px] font-bold")}>MInT</span>
-        <span className="text-[13px] text-white/60">{t("© 2026 {org}. All rights reserved.", { org: t("Ministry of Innovation and Technology") })}</span>
+        <span className="flex items-center gap-3"><BrandMark className="size-9 bg-white/10 text-white" /><span className={cn(serif, "text-[20px] font-semibold")}>{t("Letter Management System")}</span></span>
+        <span className="text-[13px] text-white/60">{t("© 2026 {org}. All rights reserved.", { org: t("Letter Management System") })}</span>
         <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[15px] text-white/85">
           <li><a href={`mailto:${SUPPORT_EMAIL}`} className="hover:text-white">{t("Support")}</a></li>
           <li aria-hidden className="text-white/40">•</li>
@@ -398,10 +392,10 @@ export function DesignCivic() {
     <div className="civic flex min-h-svh flex-1 flex-col bg-g-bg text-[16px] leading-[1.55] text-g-text">
       <Header />
       <main className="flex-1">
-        <Hero startHref={user ? href : BDMS_URL} />
+        <Hero startHref={href} />
         <Activity />
         <Tiles href={href} />
-        <Workflow startHref={user ? href : BDMS_URL} />
+        <Workflow startHref={href} />
       </main>
       <Footer />
     </div>

@@ -10,6 +10,7 @@ export const am = {
   "Add new organization": "አዲስ ተቋም ያክሉ",
   "Letter Management": "የደብዳቤ አስተዳደር",
   "Letter Management System": "የደብዳቤ አስተዳደር ሥርዓት",
+  "Head Office": "ዋና መሥሪያ ቤት",
   "© 2026 {org}. All rights reserved.": "© 2026 {org}። መብቱ በሕግ የተጠበቀ ነው።",
   Overview: "አጠቃላይ እይታ",
   Correspondence: "የደብዳቤ ልውውጥ",

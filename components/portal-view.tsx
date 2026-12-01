@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import {
@@ -9,6 +8,7 @@ import {
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import { GlowField } from "@/components/landing/backdrops";
+import { BrandMark, HOST_OFFICE, REF_PREFIX } from "@/components/landing/brand";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -51,11 +51,16 @@ export const nav: { href: string; label: TranslationKey }[] = [
 export const SUPPORT_EMAIL = "support@gdop.gov.et";
 
 /** External entry point for "Sign in" and "Get started". */
-export const BDMS_URL = "https://bdms.gdop.gov.et/";
+/**
+ * GDOP single sign-on page, as opened by BDMS's own Sign in button (Keycloak realm `gdop-systems-test`, client `dms`).
+ * The one-time state, nonce and PKCE values BDMS adds per click are left out; after sign-in Keycloak returns to BDMS.
+ */
+export const SIGN_IN_URL =
+  "https://auth.gdop.gov.et/realms/gdop-systems-test/protocol/openid-connect/auth?client_id=dms&redirect_uri=https%3A%2F%2Fbdms.gdop.gov.et%2F&response_type=code&scope=openid";
 
-/** The letter system: straight in with a session, via SSO sign-in without one. */
+/** The letter system: straight in with a session, via GDOP sign-in without one. */
 export function lettersHref(signedIn: boolean) {
-  return signedIn ? "/dashboard" : `/sign-in?next=${encodeURIComponent("/login")}`;
+  return signedIn ? "/dashboard" : SIGN_IN_URL;
 }
 
 /* ───────────── Shared pieces ───────────── */
@@ -66,7 +71,7 @@ const btn = "inline-flex items-center gap-2.5 rounded-full border border-transpa
 export const btnSignal = cn(btn, "bg-m-signal text-[#1a0d00] hover:-translate-y-px hover:bg-[#ffab45]");
 export const btnLine = cn(btn, "border-m-line-hi text-m-text hover:border-m-text");
 
-/** Pulsing orange status dot with a `live` label, as on the MInT site. */
+/** Pulsing orange status dot with a `live` label. */
 export function Live({ children }: { children: ReactNode }) {
   return (
     <span className="inline-flex items-center gap-2 font-mint-mono text-[12.5px] tracking-[0.06em] text-m-signal-ink uppercase">
@@ -94,15 +99,8 @@ export function Brand() {
   const { t } = useI18n();
   return (
     <Link href="/" className="flex min-w-0 items-center gap-3">
-      <span className="grid size-[46px] shrink-0 place-items-center rounded-xl bg-white p-1 ring-1 ring-m-line-hi max-sm:size-[38px]">
-        <Image src="/logo.png" alt="" width={38} height={38} className="size-full object-contain" priority />
-      </span>
-      <span className="flex min-w-0 flex-col gap-0.5">
-        <b className="text-sm leading-4 font-semibold whitespace-nowrap max-sm:text-xs">{t("Letter Management System")}</b>
-        <small className="truncate font-mint-mono text-[10px] leading-3 tracking-[0.06em] text-m-muted uppercase max-sm:hidden">
-          {t("Ministry of Innovation and Technology")}
-        </small>
-      </span>
+      <BrandMark className="size-10 bg-m-primary text-white max-sm:size-9" />
+      <b className="text-[15px] leading-5 font-semibold whitespace-nowrap max-sm:text-[13px]">{t("Letter Management System")}</b>
     </Link>
   );
 }
@@ -213,7 +211,7 @@ export function Header() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <a href={BDMS_URL} className={cn(btnSignal, "max-sm:hidden")}>
+            <a href={SIGN_IN_URL} className={cn(btnSignal, "max-sm:hidden")}>
               <span className="size-2 rounded-full bg-[#1a0d00] shadow-[0_0_0_3px_rgba(26,13,0,0.2)]" />
               {t("Sign in")}
             </a>
@@ -224,7 +222,7 @@ export function Header() {
   );
 }
 
-/** Tracking card for a sample letter, in the place of the MInT site's progress panel. */
+/** Tracking card for a sample letter. */
 export function TrackingPanel() {
   const { t } = useI18n();
   const done = 3;
@@ -232,13 +230,13 @@ export function TrackingPanel() {
     <aside aria-label={t("Letter in transit")} className="mint-panel rounded-mint border border-m-line-hi p-6.5 backdrop-blur-sm max-sm:p-5">
       <div className="flex items-center justify-between gap-4">
         <Live>{t("Letter in transit")}</Live>
-        <span className="font-mint-mono text-[12.5px] tracking-[0.06em] text-m-muted">MInT/2026/0142</span>
+        <span className="font-mint-mono text-[12.5px] tracking-[0.06em] text-m-muted">{REF_PREFIX}/2026/0142</span>
       </div>
       <p className="mt-5 text-[22px] leading-tight font-semibold tracking-[-0.02em] text-m-strong">
         {t("Request for joint ICT infrastructure review")}
       </p>
       <p className="mt-1.5 flex flex-wrap items-center gap-x-2 text-sm text-m-text-2">
-        {t("Ministry of Innovation and Technology")} <ArrowRight className="size-3.5 text-m-signal-display" /> {t("Ministry of Peace")}
+        {t(HOST_OFFICE)} <ArrowRight className="size-3.5 text-m-signal-display" /> {t("Ministry of Peace")}
       </p>
       <ol className="mt-5 grid gap-1.5">
         {trail.map((step, i) => {
@@ -411,7 +409,7 @@ export function Footer() {
             <h4 className="mb-3.5 font-mint-mono text-[12.5px] tracking-[0.06em] text-m-muted uppercase">{t("System")}</h4>
             <ul className="grid gap-2.5 text-m-text-2">
               {nav.map((n) => <li key={n.href}><a href={n.href} className="hover:text-m-signal-ink">{t(n.label)}</a></li>)}
-              <li><a href={BDMS_URL} className="hover:text-m-signal-ink">{t("Sign in")}</a></li>
+              <li><a href={SIGN_IN_URL} className="hover:text-m-signal-ink">{t("Sign in")}</a></li>
             </ul>
           </div>
           <div>
@@ -425,7 +423,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-14 flex flex-wrap justify-between gap-4 border-t border-m-line pt-5 font-mint-mono text-[12px] tracking-[0.04em] text-m-muted max-sm:text-[10px]">
-          <span>{t("© 2026 {org}. All rights reserved.", { org: t("Ministry of Innovation and Technology") })}</span>
+          <span>{t("© 2026 {org}. All rights reserved.", { org: t("Letter Management System") })}</span>
           <span className="flex flex-wrap gap-5">
             <a href="#" className="hover:text-m-signal-ink">{t("Privacy policy")}</a>
             <a href="#" className="hover:text-m-signal-ink">{t("Terms of use")}</a>
@@ -442,7 +440,7 @@ export function Footer() {
 export function PortalView() {
   const { user } = useSso();
   const href = lettersHref(Boolean(user));
-  const startHref = user ? href : BDMS_URL;
+  const startHref = href;
   return (
     <div className="mint flex min-h-svh flex-1 flex-col bg-m-base text-[16.5px] leading-[1.6] text-m-text">
       <Header />

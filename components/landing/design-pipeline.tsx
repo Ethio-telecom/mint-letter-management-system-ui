@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, CheckCircle2, Inbox, PenLine, Route, Send, type LucideIcon } from "lucide-react";
 import {
-  BDMS_URL, Footer, GoArrow, Header, SectionHead, btnLine, btnSignal, cell, features, lettersHref, steps, wrap,
+  Footer, GoArrow, Header, SectionHead, btnLine, btnSignal, cell, features, lettersHref, steps, wrap,
 } from "@/components/portal-view";
+import { BrandMark, REF_PREFIX } from "@/components/landing/brand";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 import { useSso } from "@/lib/sso";
 import { cn } from "@/lib/utils";
 
-/* Design 4 · Pipeline — centred hero over a five-stage letter pipeline and a varied bento. */
+/* Option 5 · Pipeline — centred hero over a five-stage letter pipeline and a varied bento. */
 
 const stages: { name: TranslationKey; icon: LucideIcon }[] = [
   { name: "Register", icon: Inbox },
@@ -52,7 +53,7 @@ function Hero({ startHref }: { startHref: string }) {
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(var(--m-line-hi)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_60%_55%_at_50%_30%,#000,transparent)]" />
       <div className={cn(wrap, "relative pt-24 pb-20 text-center max-sm:pt-16 max-sm:pb-14")}>
         <span className="inline-flex items-center gap-2 rounded-full border border-m-line-hi bg-m-base-2 py-1 pr-4 pl-1 text-sm">
-          <span className="rounded-full bg-m-primary px-2.5 py-0.5 font-mint-mono text-[11px] tracking-[0.06em] text-white uppercase">MInT</span>
+          <BrandMark className="size-6 rounded-full bg-m-primary text-white" />
           {t("Letter Management System")}
         </span>
         <h1 id="hero-title" className="mx-auto mt-7 max-w-[13em] text-[clamp(44px,6.6vw,92px)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance text-m-strong">
@@ -103,7 +104,7 @@ function Bento({ href }: { href: string }) {
             <tracking.icon className="size-6 text-m-label" />
             <GoArrow />
             <span className="mt-6 flex items-center gap-2 rounded-xl border border-dashed border-m-line-hi px-3 py-2.5 font-mint-mono text-[13px]">
-              <BadgeCheck className="size-4 shrink-0 text-[#1f8a5b] dark:text-[#4cc38a]" /> MInT/2026/0142
+              <BadgeCheck className="size-4 shrink-0 text-[#1f8a5b] dark:text-[#4cc38a]" /> {REF_PREFIX}/2026/0142
             </span>
             <h3 className="mt-auto pt-6 text-2xl leading-tight font-semibold tracking-[-0.02em]">{t(tracking.name)}</h3>
             <p className="mt-2 text-[15px] text-m-muted">{t(tracking.text)}</p>
@@ -144,7 +145,7 @@ export function DesignPipeline() {
     <div className="mint flex min-h-svh flex-1 flex-col bg-m-base text-[16.5px] leading-[1.6] text-m-text">
       <Header />
       <main className="flex-1">
-        <Hero startHref={user ? href : BDMS_URL} />
+        <Hero startHref={href} />
         <Bento href={href} />
         <NumberedSteps />
       </main>

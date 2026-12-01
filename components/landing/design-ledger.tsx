@@ -3,25 +3,26 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import {
-  BDMS_URL, Footer, Header, Live, SectionHead, btnLine, btnSignal, features, lettersHref, steps, wrap,
+  Footer, Header, Live, SectionHead, btnLine, btnSignal, features, lettersHref, steps, wrap,
 } from "@/components/portal-view";
-import { directory, getTenantData, type LetterStatus } from "@/lib/data";
+import { sampleLetters } from "@/components/landing/brand";
+import { directory, type LetterStatus } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
 import { useSso } from "@/lib/sso";
 import { cn } from "@/lib/utils";
 
-/* Design 2 · Ledger — a hero that stays dark in both themes, built around a live letter register. */
+/* Option 3 · Ledger — a hero built around a live letter register. */
 
 const statusTone: Record<LetterStatus, string> = {
   Draft: "bg-m-chip text-m-chip-fg",
   Pending: "bg-m-signal-soft text-m-signal-ink",
-  "In Review": "bg-[rgba(95,180,200,0.16)] text-m-primary-glow",
-  Published: "bg-[rgba(76,195,138,0.14)] text-[#4cc38a]",
-  Returned: "bg-[rgba(240,120,108,0.14)] text-[#f0786c]",
+  "In Review": "bg-[rgba(95,180,200,0.16)] text-m-primary dark:text-m-primary-glow",
+  Published: "bg-[rgba(76,195,138,0.14)] text-[#1f8a5b] dark:text-[#4cc38a]",
+  Returned: "bg-[rgba(240,120,108,0.14)] text-[#c2453a] dark:text-[#f0786c]",
   Archived: "bg-m-chip text-m-chip-fg",
 };
 
-const ledgerRows = getTenantData("mint").letters.slice(0, 6);
+const ledgerRows = sampleLetters.slice(0, 6);
 
 function Ledger() {
   const { t, tv } = useI18n();
@@ -68,9 +69,8 @@ function Hero({ startHref }: { startHref: string }) {
   const { user } = useSso();
   const [before, after = ""] = t("One register for {highlight} your institution sends and receives.").split("{highlight}");
   return (
-    // `dark` here pins the MInT dark tokens for this band regardless of the page theme.
-    <section aria-labelledby="hero-title" className="dark mint relative overflow-hidden bg-m-base text-m-text">
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(42,127,150,0.35),transparent_70%)]" />
+    <section aria-labelledby="hero-title" className="relative overflow-hidden bg-m-base text-m-text">
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(42,127,150,0.16),transparent_70%)] dark:bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(42,127,150,0.35),transparent_70%)]" />
       <div aria-hidden className="absolute inset-0 bg-[linear-gradient(var(--m-line)_1px,transparent_1px),linear-gradient(90deg,var(--m-line)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_20%,#000,transparent)]" />
       <div className={cn(wrap, "relative pt-24 pb-0 text-center max-sm:pt-16")}>
         <span className="mint-label">{t("Letter Management System")}</span>
@@ -149,7 +149,7 @@ function FeatureRows({ href }: { href: string }) {
 function Timeline() {
   const { t } = useI18n();
   return (
-    <section id="workflow" aria-labelledby="workflow-title" className="dark mint scroll-mt-[71px] bg-m-base py-26 text-m-text max-sm:py-16">
+    <section id="workflow" aria-labelledby="workflow-title" className="scroll-mt-[71px] border-y border-m-line bg-m-base-2 py-26 text-m-text max-sm:py-16">
       <div className={wrap}>
         <SectionHead id="workflow-title" label={t("How it works")} title={t("From first sign-in to final response, nothing gets lost.")} />
         <ol className="relative grid gap-10 md:grid-cols-3">
@@ -177,7 +177,7 @@ export function DesignLedger() {
     <div className="mint flex min-h-svh flex-1 flex-col bg-m-base text-[16.5px] leading-[1.6] text-m-text">
       <Header />
       <main className="flex-1">
-        <Hero startHref={user ? href : BDMS_URL} />
+        <Hero startHref={href} />
         <Stats />
         <FeatureRows href={href} />
         <Timeline />

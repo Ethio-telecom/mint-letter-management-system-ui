@@ -10,15 +10,15 @@ import "./globals.css";
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 const ethiopic = Noto_Sans_Ethiopic({ variable: "--font-ethiopic", subsets: ["ethiopic"] });
-// Landing page typography, shared with the MInT website.
+// Landing page typography.
 const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"] });
 const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"] });
 // Serif headings for the civic landing design (/designs/5).
 const sourceSerif = Source_Serif_4({ variable: "--font-source-serif", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "MInT Letter Management", template: "%s · MInT Letter Management" },
-  description: "Letter management system for the Ministry of Innovation and Technology",
+  title: { default: "Letter Management System", template: "%s · Letter Management System" },
+  description: "Draft, sign, route and track official letters between offices and institutions.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

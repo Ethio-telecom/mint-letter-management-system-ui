@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/* Simple decorative hero backgrounds for the MInT-token landing designs. Both are aria-hidden and read the `mint` tokens. */
+/* Simple decorative hero backgrounds for the landing designs. Both are aria-hidden and read the `mint` tokens. */
 
 /** Soft wash: a teal glow behind the panel and a faint signal glow at the lower left. No pattern. */
 export function GlowField({ className }: { className?: string }) {

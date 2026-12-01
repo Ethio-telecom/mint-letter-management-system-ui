@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { DesignSwitcher } from "@/components/landing/design-switcher";
-import { DesignLedger } from "@/components/landing/design-ledger";
+import { PortalView } from "@/components/portal-view";
 
-export const metadata: Metadata = { title: "Landing design 2" };
+export const metadata: Metadata = { title: "Option 2" };
 
 export default function Page() {
   return (
     <>
-      <DesignLedger />
+      <PortalView />
       <DesignSwitcher current={2} />
     </>
   );

@@ -1,17 +1,17 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Building2, Check, FilePen, Send, ShieldCheck, type LucideIcon } from "lucide-react";
 import { RuledField } from "@/components/landing/backdrops";
 import {
-  BDMS_URL, Footer, Header, Live, btnLine, btnSignal, features, lettersHref, steps, wrap,
+  Footer, Header, Live, btnLine, btnSignal, features, lettersHref, steps, wrap,
 } from "@/components/portal-view";
+import { BrandMark, HOST_OFFICE, REF_PREFIX } from "@/components/landing/brand";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 import { useSso } from "@/lib/sso";
 import { cn } from "@/lib/utils";
 
-/* Design 3 · Editorial — a paper letter in the hero, sticky section titles and a role-to-role flow. */
+/* Option 4 · Editorial — a paper letter in the hero, sticky section titles and a role-to-role flow. */
 
 /** An official letter on letterhead, with signature and stamp. Paper stays white in both themes. */
 function PaperLetter() {
@@ -21,14 +21,14 @@ function PaperLetter() {
       <div aria-hidden className="absolute inset-0 translate-x-4 translate-y-4 rotate-2 rounded-[14px] border border-m-line-hi bg-m-surface" />
       <figure className="relative -rotate-1 rounded-[14px] bg-white p-8 text-[#0b2129] shadow-[0_30px_60px_-20px_rgba(6,26,32,0.35)] max-sm:p-6">
         <div className="flex items-center gap-3 border-b-2 border-[#155062] pb-4">
-          <Image src="/logo.png" alt="" width={44} height={44} className="size-11 object-contain" />
+          <BrandMark className="bg-[#155062] text-white" />
           <div className="leading-tight">
-            <p className="text-[13px] font-semibold">{t("Ministry of Innovation and Technology")}</p>
+            <p className="text-[13px] font-semibold">{t(HOST_OFFICE)}</p>
             <p className="font-mint-mono text-[10px] tracking-[0.06em] text-[#577078] uppercase">{t("Letter Management System")}</p>
           </div>
         </div>
         <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 font-mint-mono text-[11.5px] text-[#35505a]">
-          <dt>{t("Reference")}</dt><dd className="text-right">MInT/2026/0142</dd>
+          <dt>{t("Reference")}</dt><dd className="text-right">{REF_PREFIX}/2026/0142</dd>
           <dt>{t("To")}</dt><dd className="text-right">{t("Ministry of Peace")}</dd>
         </dl>
         <p className="mt-5 text-[15px] font-semibold">{t("Request for joint ICT infrastructure review")}</p>
@@ -181,7 +181,7 @@ export function DesignEditorial() {
     <div className="mint flex min-h-svh flex-1 flex-col bg-m-base text-[16.5px] leading-[1.6] text-m-text">
       <Header />
       <main className="flex-1">
-        <Hero startHref={user ? href : BDMS_URL} />
+        <Hero startHref={href} />
         <FeatureStack href={href} />
         <Flow />
       </main>

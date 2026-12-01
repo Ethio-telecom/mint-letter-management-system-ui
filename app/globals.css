@@ -304,8 +304,8 @@
 }
 
 /* ───────────── Civic palette (landing design 5) ─────────────
-   The app's own brand colours (teal #185969, orange #e89e4a, deep teal #0f2a33) on warm paper, with serif headings.
-   Utilities read as `bg-g-navy`, `text-g-green`, `bg-g-accent`, … ("green" is the primary teal). */
+   Emerald green #0b8268 as the primary, orange #e89e4a accent, deep teal #0f2a33 on warm paper, with serif headings.
+   Utilities read as `bg-g-navy`, `text-g-green`, `bg-g-accent`, … ("green" is the primary). */
 @theme inline {
   --color-g-bg: var(--g-bg);
   --color-g-card: var(--g-card);
@@ -325,12 +325,12 @@
   --g-bg: #f8faf9;
   --g-card: #ffffff;
   --g-navy: #0f2a33;
-  --g-green: #185969;
-  --g-green-hi: #1f6f82;
-  --g-mint: #e3eff2;
-  --g-mint-hi: #c4dde3;
+  --g-green: #0b8268;
+  --g-green-hi: #12927a;
+  --g-mint: #e3f4ee;
+  --g-mint-hi: #bde6d7;
   --g-accent: #e89e4a;
-  --g-line: #dbe5e8;
+  --g-line: #dbe6e2;
   --g-text: #0f2a33;
   --g-muted: #5b727a;
   --primary: var(--g-green);
@@ -341,10 +341,10 @@
     --g-bg: #0b1a1f;
     --g-card: #11252c;
     --g-navy: #07161b;
-    --g-green: #4fb3c4;
-    --g-green-hi: #6cc6d5;
-    --g-mint: rgba(79, 179, 196, 0.1);
-    --g-mint-hi: rgba(79, 179, 196, 0.28);
+    --g-green: #3cc4a0;
+    --g-green-hi: #5fd4b4;
+    --g-mint: rgba(60, 196, 160, 0.1);
+    --g-mint-hi: rgba(60, 196, 160, 0.28);
     --g-accent: #f0ad62;
     --g-line: rgba(255, 255, 255, 0.1);
     --g-text: #e6f0f2;
@@ -357,7 +357,7 @@
 
 /* Civic hero letter motif: faint envelope outlines. */
 .civic-envelopes {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='96' fill='none' stroke='%23185969' stroke-opacity='0.09' stroke-width='1.5' stroke-linejoin='round'%3E%3Crect x='12' y='12' width='36' height='24' rx='3'/%3E%3Cpath d='M13 14l17 12 17-12'/%3E%3Crect x='68' y='60' width='36' height='24' rx='3'/%3E%3Cpath d='M69 62l17 12 17-12'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='96' fill='none' stroke='%230b8268' stroke-opacity='0.09' stroke-width='1.5' stroke-linejoin='round'%3E%3Crect x='12' y='12' width='36' height='24' rx='3'/%3E%3Cpath d='M13 14l17 12 17-12'/%3E%3Crect x='68' y='60' width='36' height='24' rx='3'/%3E%3Cpath d='M69 62l17 12 17-12'/%3E%3C/svg%3E");
   background-size: 112px 96px;
 }
 .dark .civic-envelopes {
