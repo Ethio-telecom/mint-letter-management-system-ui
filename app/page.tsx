@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
-import { PortalView } from "@/components/portal-view";
+import { DesignCivic } from "@/components/landing/design-civic";
 
-export const metadata: Metadata = { title: "Portal" };
-
+// The civic design is the landing page. The other candidates stay available at /designs/1–5.
 export default function Home() {
-  return <PortalView />;
+  return <DesignCivic />;
 }
