@@ -7,20 +7,18 @@ import {
   DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { SIGN_IN_URL, SUPPORT_EMAIL, features, lettersHref, steps, trail } from "@/components/portal-view";
-import { type LetterType } from "@/lib/data";
 import { BrandMark, sampleLetters } from "@/components/landing/brand";
 import { useI18n, type Locale, type TranslationKey } from "@/lib/i18n";
 import { useSso } from "@/lib/sso";
 import { cn } from "@/lib/utils";
 
 /* Option 1 · Civic — government-portal layout: two-row header, deep-teal hero with a letter register,
-   chart cards, icon tiles and a services row. App brand teal/orange with serif headings. */
+   icon tiles and a services row. App brand teal/orange with serif headings. */
 
 const wrap = "mx-auto w-full max-w-[1200px] px-5 sm:px-8";
 const serif = "font-g-serif tracking-[-0.01em]";
 
 const nav: { href: string; label: TranslationKey }[] = [
-  { href: "#activity", label: "Letter activity" },
   { href: "#features", label: "Features" },
   { href: "#workflow", label: "How it works" },
 ];
@@ -223,77 +221,6 @@ function SectionTitle({ id, title, text }: { id: string; title: string; text: st
   );
 }
 
-/* ───────────── Letter activity (chart cards) ───────────── */
-
-const area = "M0 70 C 30 62, 50 50, 80 52 S 130 30, 160 34 S 200 14, 220 8 L 220 90 L 0 90 Z";
-
-function ChartArt({ kind }: { kind: number }) {
-  if (kind === 0)
-    return (
-      <svg viewBox="0 0 220 90" className="h-24 w-full" aria-hidden>
-        <path d="M0 78 C 40 74, 70 64, 110 66 S 180 50, 220 44 L 220 90 L 0 90 Z" className="fill-g-mint-hi" />
-        <path d={area} className="fill-g-green/60" />
-      </svg>
-    );
-  if (kind === 1)
-    return (
-      <svg viewBox="0 0 220 90" className="h-24 w-full" aria-hidden>
-        {[22, 34, 44, 56, 70, 86].map((h, i) => (
-          <rect key={i} x={i * 36 + 4} y={90 - h} width="26" height={h} rx="3" className={i === 5 ? "fill-g-green" : "fill-g-green/45"} />
-        ))}
-      </svg>
-    );
-  if (kind === 2)
-    return (
-      <svg viewBox="0 0 220 90" className="h-24 w-full" aria-hidden>
-        <circle cx="110" cy="45" r="32" fill="none" strokeWidth="18" className="stroke-g-mint-hi" />
-        <circle cx="110" cy="45" r="32" fill="none" strokeWidth="18" strokeDasharray="140 201" transform="rotate(-90 110 45)" className="stroke-g-green" />
-      </svg>
-    );
-  const pts = [[6, 80], [44, 72], [86, 60], [130, 56], [172, 44], [214, 26]];
-  return (
-    <svg viewBox="0 0 220 90" className="h-24 w-full" aria-hidden>
-      <path d={`M${pts.map((p) => p.join(" ")).join(" L ")} L 214 90 L 6 90 Z`} className="fill-g-mint-hi" />
-      <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" strokeWidth="2.5" className="stroke-g-green" />
-      {pts.map(([x, y]) => <circle key={x} cx={x} cy={y} r="4" className="fill-g-green" />)}
-    </svg>
-  );
-}
-
-/** Letter types shown on the activity cards, in the same order as the first four features. Counts come from the mock register. */
-const activityTypes: LetterType[] = ["Outgoing", "Incoming", "Internal", "Memo"];
-/** What each card's count means, in the same order. */
-const activityCaptions: TranslationKey[] = ["Letters sent", "Letters received", "Letters exchanged", "Memos shared"];
-const activityLetters = sampleLetters;
-
-function Activity() {
-  const { t, locale } = useI18n();
-  const cards = features.slice(0, 4);
-  const fmt = new Intl.NumberFormat(locale === "am" ? "am-ET" : "en-US");
-  return (
-    <section id="activity" aria-labelledby="activity-title" className="scroll-mt-[129px] py-14">
-      <div className={wrap}>
-        <SectionTitle id="activity-title" title={t("Letter activity")} text={t("Letter volume by type at a glance.")} />
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {cards.map((f, i) => (
-            <li key={f.name} className="group flex flex-col rounded-xl border border-g-line bg-g-card p-5 transition hover:-translate-y-0.5 hover:border-g-green/40 hover:shadow-[0_18px_40px_-24px_rgba(15,42,51,0.35)]">
-              <div className="flex items-center gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-g-mint text-g-green"><f.icon className="size-5" strokeWidth={1.7} /></span>
-                <p className={cn(serif, "text-[18px] leading-tight font-semibold")}>{t(f.name)}</p>
-              </div>
-              <p className="mt-5">
-                <span className={cn(serif, "block text-[34px] leading-none font-semibold")}>{fmt.format(activityLetters.filter((l) => l.type === activityTypes[i]).length)}</span>
-                <span className="mt-1.5 block text-[14px] text-g-muted">{t(activityCaptions[i])}</span>
-              </p>
-              <div className="mt-4 rounded-lg bg-g-mint/50 px-3 pt-3 pb-2"><ChartArt kind={i} /></div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 /* ───────────── Feature tiles ───────────── */
 
 function Tiles({ href }: { href: string }) {
@@ -303,8 +230,8 @@ function Tiles({ href }: { href: string }) {
     { name: "Full audit trail", text: "Every view, approval and signature is recorded.", tags: ["Track", "Verify"], icon: History },
   ];
   return (
-    <section id="features" aria-labelledby="features-title" className="scroll-mt-[129px] pb-16">
-      <div className={cn(wrap, "border-t border-g-line pt-12")}>
+    <section id="features" aria-labelledby="features-title" className="scroll-mt-[129px] pt-14 pb-16">
+      <div className={wrap}>
         <SectionTitle id="features-title" title={t("Features")} text={t("Register, send, route and verify official correspondence in one place.")} />
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {tiles.map((tile) => (
@@ -393,7 +320,6 @@ export function DesignCivic() {
       <Header />
       <main className="flex-1">
         <Hero startHref={href} />
-        <Activity />
         <Tiles href={href} />
         <Workflow startHref={href} />
       </main>

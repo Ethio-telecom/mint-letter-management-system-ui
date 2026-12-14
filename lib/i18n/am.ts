@@ -457,11 +457,6 @@ export const am = {
   Step: "ደረጃ",
   "Official correspondence, {highlight}.": "ይፋዊ የደብዳቤ ልውውጥ፣ {highlight}።",
   "fully digital": "ሙሉ በሙሉ ዲጂታል",
-  "Letter activity": "የደብዳቤ እንቅስቃሴ",
-  "Letters sent": "የተላኩ ደብዳቤዎች",
-  "Letters received": "የደረሱ ደብዳቤዎች",
-  "Memos shared": "የተጋሩ ማስታወሻዎች",
-  "Letter volume by type at a glance.": "የደብዳቤ ብዛት በዓይነት፣ በአንድ እይታ።",
 } as const;
 
 export type TranslationKey = keyof typeof am;
